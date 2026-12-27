@@ -1,239 +1,500 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<title>Atomic — Independent Software</title>
 
-  <meta name="description" content="Atomic is an independent software project focused on compatibility, modularity, security, and user control.">
-  <meta name="theme-color" content="#f7f7f5">
+<script>
+const savedTheme = localStorage.getItem("atomic-theme");
+document.documentElement.dataset.theme = savedTheme ||
+  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
 
-  <title>Atomic — Software designed for compatibility</title>
+<style>
+:root {
+  --bg: #f5f5f7;
+  --surface: #fff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #dedee3;
+  --accent: #0071e3;
+}
 
-  <link rel="icon" href="assets/cesiumatom.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+[data-theme="dark"] {
+  --bg: #161617;
+  --surface: #222225;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #38383c;
+  --accent: #2997ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background .25s, color .25s;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1100px, calc(100% - 48px));
+  margin: auto;
+}
+
+header {
+  height: 65px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo img { width: 27px; height: 27px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.theme-toggle {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+}
+
+.hero {
+  padding: 115px 0 100px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 82px);
+  letter-spacing: -5px;
+  line-height: 1.05;
+  margin: 25px 0;
+  font-weight: 650;
+}
+
+.hero h1 span { color: var(--muted); }
+
+.hero p.description {
+  max-width: 570px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 25px;
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity .2s;
+}
+
+.button:hover { opacity: .8; }
+
+.button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.hero-logo {
+  margin: 65px auto 0;
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+}
+
+.section {
+  padding: 85px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 40px;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+  transition: transform .2s;
+}
+
+.card:hover { transform: translateY(-4px); }
+
+.card .number {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card h3 {
+  font-size: 21px;
+  margin: 25px 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.featured {
+  padding: 80px 0;
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+
+.featured-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.featured-image {
+  min-height: 300px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.featured-image img {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+}
+
+.featured-copy h2 {
+  font-size: 48px;
+  letter-spacing: -3px;
+  margin: 15px 0;
+}
+
+.featured-copy p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.projects {
+  display: grid;
+  gap: 12px;
+}
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color .2s;
+}
+
+.project:hover { border-color: var(--accent); }
+
+.project strong { font-size: 14px; }
+
+.project small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.project span { color: var(--accent); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width: 700px) {
+  .nav-links { gap: 12px; font-size: 11px; }
+  .nav-links a:nth-child(n+3) { display: none; }
+  .hero { padding: 85px 0 70px; }
+  .hero h1 { letter-spacing: -3px; }
+  .hero p.description { font-size: 15px; }
+  .grid { grid-template-columns: 1fr; }
+  .featured-inner { grid-template-columns: 1fr; gap: 30px; }
+  .featured-copy h2 { font-size: 39px; }
+  .section { padding: 65px 0; }
+  .section-heading h2 { font-size: 32px; }
+  .footer-inner { flex-wrap: wrap; }
+}
+</style>
 </head>
 
-<body class="home-page">
+<body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Atomic home">
+<header>
+  <nav class="container">
+    <a href="index.html" class="logo">
       <img src="assets/cesiumatom.svg" alt="">
-      <span>Atomic</span>
+      Atomic
     </a>
 
-    <button
-      class="menu-toggle"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      type="button">
-      Menu
-    </button>
-
-    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-
-      <a class="active" href="index.html">Home</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="compatibility.html">Compatibility</a>
       <a href="development.html">Development</a>
+      <a href="otherprojects.html">Projects</a>
+    </div>
 
-      <div class="nav-dropdown">
-        <button
-          class="dropdown-toggle"
-          aria-expanded="false"
-          type="button">
-          Products <span aria-hidden="true">⌄</span>
-        </button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+  </nav>
+</header>
 
-        <div class="dropdown-menu">
-          <a href="cesium.html">
-            <strong>Cesium</strong>
-            <small>The operating system</small>
-          </a>
+<main>
 
-          <a href="silicon.html">
-            <strong>Silicon</strong>
-            <small>Privacy-first Chromium browser</small>
-          </a>
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Independent software</div>
 
-          <a href="mediadownloader.html">
-            <strong>Atomic Media Suite</strong>
-            <small>Download Videos</small>
-          </a>
+    <h1>
+      Technology,<br>
+      <span>without unnecessary limits.</span>
+    </h1>
 
-          <a href="otherprojects.html">
-            <strong>Other projects</strong>
-            <small>More from Atomic</small>
-          </a>
+    <p class="description">
+      Atomic is an independent software project focused on
+      compatibility, security, and giving people more control
+      over the technology they use.
+    </p>
+
+    <div class="actions">
+      <a href="cesium.html" class="button">Explore Cesium ↗</a>
+      <a href="about.html" class="button secondary">About Atomic</a>
+    </div>
+
+    <img class="hero-logo" src="assets/cesiumatom.svg" alt="Atomic logo">
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Our philosophy</div>
+      <h2>Built around what matters.</h2>
+      <p>Good software should be functional, adaptable, and accessible.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <span class="number">01</span>
+        <h3>Compatibility</h3>
+        <p>Software should work with the hardware and systems people already use.</p>
+      </article>
+
+      <article class="card">
+        <span class="number">02</span>
+        <h3>Modularity</h3>
+        <p>Flexible systems that can evolve without unnecessary complexity.</p>
+      </article>
+
+      <article class="card">
+        <span class="number">03</span>
+        <h3>Security</h3>
+        <p>Technology that respects users and gives them control over their data.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="container featured-inner">
+    <div class="featured-image">
+      <img src="assets/cesiumlogo.svg" alt="Cesium logo">
+    </div>
+
+    <div class="featured-copy">
+      <div class="eyebrow">Flagship project</div>
+      <h2>Meet Cesium.</h2>
+      <p>
+        Cesium is Atomic's operating system project.
+        Designed around compatibility, modularity, and
+        a better experience for the people using it.
+      </p>
+      <a href="cesium.html" class="button">Discover Cesium ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">The ecosystem</div>
+      <h2>More from Atomic.</h2>
+      <p>A growing collection of independent software projects.</p>
+    </div>
+
+    <div class="projects">
+      <a href="silicon.html" class="project">
+        <div>
+          <strong>Silicon</strong>
+          <small>A privacy-focused Chromium browser.</small>
         </div>
-      </div>
-
-      <a class="nav-github"
-         href="https://github.com/jwalk117/cesium"
-         target="_blank"
-         rel="noopener noreferrer">
-        GitHub <span aria-hidden="true">↗</span>
+        <span>↗</span>
       </a>
 
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to dark mode"
-        title="Switch appearance">
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
-        </svg>
-
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
-        </svg>
-      </button>
-
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <section class="hero">
-
-      <div class="hero-content">
-
-        <p class="eyebrow">
-          INDEPENDENT SOFTWARE PROJECT
-        </p>
-
-        <h1>
-          Software designed<br>
-          for <span>compatibility.</span>
-        </h1>
-
-        <p class="hero-copy">
-          Atomic is a group that supports security, compatibility,
-          and safety on the internet.
-        </p>
-
-        <div class="hero-actions">
-          <a class="button button-dark"
-             href="https://jwalk117.github.io/cesium.github.io/cesium.html">
-            Explore Cesium
-            <span aria-hidden="true">↗</span>
-          </a>
+      <a href="mediadownloader.html" class="project">
+        <div>
+          <strong>Atomic Media Suite</strong>
+          <small>Tools for downloading videos.</small>
         </div>
-
-      </div>
-
-      <div class="hero-mark" aria-hidden="true">
-        <img src="assets/cesiumlogo.svg" alt="">
-      </div>
-
-      <div class="hero-bottom">
-        <span>BUILT WITH PURPOSE.</span>
-        <span>INDEPENDENT BY DESIGN.</span>
-      </div>
-
-    </section>
-
-    <section class="principles-section">
-
-      <div class="section-heading">
-        <p class="eyebrow">WHAT WE BELIEVE</p>
-        <h2>Technology should work for people.</h2>
-      </div>
-
-      <div class="principles">
-
-        <article class="principle">
-          <span class="principle-number">01</span>
-          <h3>Compatibility</h3>
-          <p>
-            Make it easier to use the hardware, software,
-            and files people already rely on.
-          </p>
-        </article>
-
-        <article class="principle">
-          <span class="principle-number">02</span>
-          <h3>Modularity</h3>
-          <p>
-            Keep the system adaptable, with components
-            that can evolve independently.
-          </p>
-        </article>
-
-        <article class="principle">
-          <span class="principle-number">03</span>
-          <h3>Security</h3>
-          <p>
-            Give people meaningful choices about how their
-            system works and feels, which is especially
-            necessary today.
-          </p>
-        </article>
-
-      </div>
-
-    </section>
-
-    <section class="project-row" id="projects">
-
-      <div class="project-heading">
-        <p class="eyebrow">MORE FROM ATOMIC</p>
-        <h2>More than just an operating system.</h2>
-      </div>
-
-      <div class="project-description">
-        <p>
-          Atomic's goal is to create not just the ideal OS,
-          but ideal, secure services and applications as well.
-          As additional tools take shape, they will live
-          alongside existing stuff under Atomic.
-        </p>
-
-        <a class="text-link" href="otherprojects.html">
-          Explore our projects <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-
-    </section>
-
-    <section class="status-strip">
-
-      <div>
-        <p class="eyebrow">FOLLOW DEVELOPMENT</p>
-        <h2>Built transparently.</h2>
-        <p class="status-copy">
-          Follow along as Atomic continues to develop.
-        </p>
-      </div>
-
-      <a class="button button-outline"
-         href="https://github.com/jwalk117/cesium"
-         target="_blank"
-         rel="noopener noreferrer">
-        Visit GitHub
-        <span aria-hidden="true">↗</span>
+        <span>↗</span>
       </a>
 
-    </section>
+      <a href="otherprojects.html" class="project">
+        <div>
+          <strong>Other projects</strong>
+          <small>Explore more of the Atomic ecosystem.</small>
+        </div>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-  </main>
-
-  <footer class="site-footer">
-
-    <a class="brand footer-brand" href="index.html">
-      <img src="assets/cesiumlogo.svg" alt="">
-      <span>Atomic</span>
+<section class="section">
+  <div class="container section-heading">
+    <div class="eyebrow">Open development</div>
+    <h2>Built in the open.</h2>
+    <p>Follow our work, explore our repositories, and see what's next.</p>
+    <br>
+    <a href="https://github.com/jwalk117/atomic.github.io"
+       class="button" target="_blank" rel="noopener noreferrer">
+      Visit GitHub ↗
     </a>
+  </div>
+</section>
 
-    <p>An independent project.</p>
+</main>
 
-    <span data-year></span> Atomic</span>
+<footer>
+  <div class="container footer-inner">
+    <a href="index.html" class="logo">
+      <img src="assets/cesiumatom.svg" alt="">
+      Atomic
+    </a>
+    <p>Independent software. Built with purpose.</p>
+    <p>© <span id="year"></span> Atomic</p>
+  </div>
+</footer>
 
-  </footer>
+<script>
+const toggle = document.getElementById("themeToggle");
+
+toggle.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
+  const next = current === "dark" ? "light" : "dark";
+
+  document.documentElement.dataset.theme = next;
+
+  try {
+    localStorage.setItem("atomic-theme", next);
+  } catch {}
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
